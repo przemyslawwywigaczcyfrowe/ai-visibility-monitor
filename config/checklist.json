@@ -901,10 +901,10 @@
       "w": "O",
       "a": "no",
       "t": "Store / LocalBusiness for every physical store",
-      "d": "Address, geo, opening hours including holidays, phone, matching Google Business Profile. No EIG store has it today.",
+      "d": "Address, geo, opening hours including holidays, phone, matching Google Business Profile.",
       "x": {
         "what": "Store or LocalBusiness is schema for a physical shop: address, map coordinates (geo), opening hours including holidays, and phone number. Each shop should have it on its page. The data must match the Google Business Profile, the shop's listing in Google Maps.",
-        "why": "This data helps the AI answer \"where can I try this camera near me\" with the right shop, address and hours. No EIG store has it today.",
+        "why": "This data helps the AI answer \"where can I try this camera near me\" with the right shop, address and hours.",
         "how": "Ask the developer to add Store schema to each shop page with the full address, coordinates, hours and phone. Check each page in the Rich Results Test. Compare hours and phone with Google Business Profile, including holiday hours. Done when every shop has schema matching its Google listing."
       }
     },

@@ -136,6 +136,86 @@
       "by": "Automatic check (Claude)",
       "at": "2026-10-13T13:00:00.000Z",
       "evidence": "Withdrawn: the check sent a bot user agent from an ordinary address. That does not prove what the real bot gets, because firewalls also check the address. Not verified."
+    },
+    {
+      "m": "PL",
+      "id": "3.8",
+      "s": "done",
+      "by": "Automatic check (Claude)",
+      "at": "2026-12-18T09:56:51.284Z",
+      "evidence": "https://www.cyfrowe.pl/robots.txt (checked 18 Dec 2026) has no Crawl-delay line in any group, so no bot is slowed down without a written reason."
+    },
+    {
+      "m": "PL",
+      "id": "3.10",
+      "s": "done",
+      "by": "Automatic check (Claude)",
+      "at": "2026-12-18T09:56:51.284Z",
+      "evidence": "https://www.cyfrowe.pl/robots.txt (checked 18 Dec 2026) has no Content-Signal line, so nothing in robots.txt contradicts the decision on training bots. If Cloudflare managed robots.txt is switched on later, check the line it adds."
+    },
+    {
+      "m": "UK",
+      "id": "3.8",
+      "s": "done",
+      "by": "Automatic check (Claude)",
+      "at": "2026-12-18T09:56:51.284Z",
+      "evidence": "https://www.wexphotovideo.com/robots.txt (checked 18 Dec 2026) has no Crawl-delay line in any group, so no bot is slowed down without a written reason."
+    },
+    {
+      "m": "UK",
+      "id": "3.10",
+      "s": "done",
+      "by": "Automatic check (Claude)",
+      "at": "2026-12-18T09:56:51.284Z",
+      "evidence": "https://www.wexphotovideo.com/robots.txt (checked 18 Dec 2026) has no Content-Signal line, so nothing in robots.txt contradicts the decision on training bots. If Cloudflare managed robots.txt is switched on later, check the line it adds."
+    },
+    {
+      "m": "DE",
+      "id": "3.8",
+      "s": "done",
+      "by": "Automatic check (Claude)",
+      "at": "2026-12-18T09:56:51.284Z",
+      "evidence": "https://www.calumet.de/robots.txt (checked 18 Dec 2026) has no Crawl-delay line in any group, so no bot is slowed down without a written reason."
+    },
+    {
+      "m": "DE",
+      "id": "3.10",
+      "s": "done",
+      "by": "Automatic check (Claude)",
+      "at": "2026-12-18T09:56:51.284Z",
+      "evidence": "https://www.calumet.de/robots.txt (checked 18 Dec 2026) has no Content-Signal line, so nothing in robots.txt contradicts the decision on training bots. If Cloudflare managed robots.txt is switched on later, check the line it adds."
+    },
+    {
+      "m": "NL",
+      "id": "3.10",
+      "s": "done",
+      "by": "Automatic check (Claude)",
+      "at": "2026-12-18T09:56:51.284Z",
+      "evidence": "https://www.cameranu.nl/robots.txt (checked 18 Dec 2026) has no Content-Signal line, so nothing in robots.txt contradicts the decision on training bots. If Cloudflare managed robots.txt is switched on later, check the line it adds."
+    },
+    {
+      "m": "PL",
+      "id": "5.1",
+      "s": "done",
+      "by": "Automatic check (Claude)",
+      "at": "2026-12-18T09:56:51.284Z",
+      "evidence": "Raw server HTML (before JavaScript) of /aparat-cyfrowy-canon-eos-r6-mark-iii-p.html, /aparat-cyfrowy-nikon-z5ii-body-p.html and /aparat-cyfrowy-fujifilm-x-s20-body-czarny-p.html contains the price (11490, 5999 zł ...), stock and delivery text and spec values inside <main>, the description, and Product JSON-LD with an Offer (price, availability). Checked 18 Dec 2026."
+    },
+    {
+      "m": "NL",
+      "id": "5.1",
+      "s": "done",
+      "by": "Automatic check (Claude)",
+      "at": "2026-12-18T09:56:51.284Z",
+      "evidence": "Raw server HTML (before JavaScript) of /p3241204/sony-alpha-a7-iv-systeemcamera-body-zwart, /p3299334/canon-eos-r6-mark-ii-systeemcamera-body-zwart and /p2126485/sony-alpha-a7-iii-systeemcamera-body contains the visible price, stock text and spec values inside <main>, the description, and Product JSON-LD with an Offer (price, availability InStock). Checked 18 Dec 2026."
+    },
+    {
+      "m": "NL",
+      "id": "6.17",
+      "s": "done",
+      "by": "Automatic check (Claude)",
+      "at": "2026-12-18T09:56:51.284Z",
+      "evidence": "BlogPosting JSON-LD on /blog/beeldrecept-rene-krekels and /blog/review-nikon-zr has author as Person with a name, datePublished and dateModified (2026-12-03 on the review). Author pages exist under /blog/auteurs/. Checked 18 Dec 2026; whether dateModified changes on updates was not tested."
     }
   ]
 }
