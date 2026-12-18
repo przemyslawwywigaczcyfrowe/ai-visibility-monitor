@@ -1,5 +1,5 @@
 /* ---------- Checklist (AI readiness, by Przemysław Wywigacz) ----------
-   122 items from config/checklist.json. Each store ticks its own items: done or not applicable.
+   The items from config/checklist.json. Each store ticks its own items: done or not applicable.
    Progress = done / (all - not applicable). Who ticked what is shared through the encrypted form, see below. */
 var OTWARTE = {}, OST_OTW = null, SKOK = null;
 /* The longer explanation of an item, opened by a click on its title. */

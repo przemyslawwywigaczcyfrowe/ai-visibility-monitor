@@ -1,5 +1,5 @@
 {
-  "version": "v3, October 2026",
+  "version": "v4, December 2026",
   "author": "Przemysław Wywigacz",
   "legend": {
     "p": {
@@ -178,10 +178,10 @@
       "w": "O",
       "a": null,
       "t": "Search Console: Generative AI report",
-      "d": "Also check the site is included in \"Search generative AI features\".",
+      "d": "Also check the site is included in \"Search generative AI features\". The report shows impressions only; clicks from AI Overviews and AI Mode stay mixed into ordinary web clicks.",
       "x": {
         "what": "Google Search Console, Google's free tool for site owners, has a report on how the site appears in Google's generative AI features, such as AI Overviews and AI Mode. The store also checks that the site is included in \"Search generative AI features\", so Google may use its pages there.",
-        "why": "Google AI Overviews and AI Mode are among the AI answers customers see most. This report is Google's own data on how often the store is shown there, which no outside tool can give.",
+        "why": "Google AI Overviews and AI Mode are among the AI answers customers see most. This report, available on every site since 31 August 2026, is Google's own data on how often the store is shown there. It counts impressions only. Clicks from AI Overviews and AI Mode are counted together with ordinary web clicks and cannot be separated, so the store measures AI visits in GA4 (item 2.2).",
         "how": "Log in to Search Console for the store's domain, open the Generative AI report and check that data appears. Check the setting that includes the site in \"Search generative AI features\". Add the main numbers to the monthly report. Done when the report is checked monthly and the setting is confirmed."
       }
     },
@@ -192,9 +192,9 @@
       "w": "O",
       "a": "yes",
       "t": "Bing Webmaster Tools: AI Performance report",
-      "d": "Citations in Copilot.",
+      "d": "Citations in Copilot and Bing AI summaries, with the grounding queries. No clicks.",
       "x": {
-        "what": "Bing Webmaster Tools is Microsoft's free tool for site owners. Its AI Performance report shows how often the store's pages are cited in Copilot answers, Microsoft's AI assistant built on Bing.",
+        "what": "Bing Webmaster Tools is Microsoft's free tool for site owners. Its AI Performance report, in preview since February 2026, shows how often Copilot and Bing's AI summaries cite the store's pages and for which grounding queries (the searches the AI ran to build its answer). It does not show clicks.",
         "why": "Copilot uses Bing's index, so it is the official way to see whether Microsoft's AI cites the store and which pages it uses. It also helps spot pages that Copilot ignores.",
         "how": "Verify the store's domain in Bing Webmaster Tools if that is not done yet, for example by importing it from Search Console. Open the AI Performance report and note citations and top pages. Add these numbers to the monthly report. Done when the report has data and is reviewed each month."
       }
@@ -220,10 +220,10 @@
       "w": "P",
       "a": "yes",
       "t": "Bot log dashboard: reads vs visits per provider",
-      "d": "How many times a bot reads pages per visit it sends back, plus status codes, most read URLs and IP verification.",
+      "d": "How many times a bot reads pages per visit it sends back, plus status codes and most read URLs. Count only bots your CDN verified: fake Googlebot and PerplexityBot requests are common.",
       "x": {
         "what": "Server logs record every page request, including those from AI bots. A dashboard built from the logs shows, per AI company, how many pages its bots read for each visit it sends back to the store. It also shows response codes, the most read pages and whether the bot's IP address really belongs to that company.",
-        "why": "It shows which AI companies take a lot of content and send few customers back, and which ones send real visits. It also catches errors, for example a bot getting error pages instead of products, which keeps the store out of that AI's answers.",
+        "why": "It shows which AI companies take a lot of content and send few customers back, and which ones send real visits. It also catches errors, for example a bot getting error pages instead of products, which keeps the store out of that AI's answers. Count only verified bots. A user agent is easy to fake: one small site counted over 70 requests each that called themselves Googlebot, Bingbot or PerplexityBot without passing Cloudflare's check. JavaScript analytics tags do not help here, because most AI crawlers do not run scripts.",
         "how": "Ask IT or the hosting team for access to server or Cloudflare logs. Group requests by bot name and verified IP, count reads, and compare with AI visits from GA4. Show status codes and top pages. Done when the dashboard updates on its own and someone checks it monthly."
       }
     },
@@ -270,6 +270,20 @@
       }
     },
     {
+      "id": "2.11",
+      "p": "P3",
+      "e": "S",
+      "w": "O",
+      "a": null,
+      "t": "Lighthouse Agentic Browsing score checked",
+      "d": "Category in Lighthouse 13.5 and PageSpeed Insights: accessibility tree, layout shift, llms.txt, AI Catalog, WebMCP. A missing llms.txt costs no points.",
+      "x": {
+        "what": "Lighthouse is Google's free page audit, also run by PageSpeed Insights. Since version 13.5 it has an Agentic Browsing category. It checks whether an AI agent can use the page: the accessibility tree (the structure of buttons, fields and labels that agents read), layout shift, and the llms.txt, AI Catalog and WebMCP files if the site has them.",
+        "why": "It is a quick, free check that uses the same signals AI agents rely on to click and fill in forms. A low score on product pages or checkout points to buttons and fields that an agent cannot recognise. The standards behind some of its checks were still changing in late 2026, so treat the score as a pointer, not a target.",
+        "how": "Run PageSpeed Insights for the home page, one category, one product page and the cart. Open the Agentic Browsing section and write down the score and the failed checks. Pass the failed checks on buttons and form fields to the developers. Done when the scores are recorded and failed checks on product pages and checkout have an owner."
+      }
+    },
+    {
       "id": "3.1",
       "p": "P1",
       "e": "S",
@@ -293,7 +307,7 @@
       "w": "O",
       "a": "partly",
       "t": "User-request bots not blocked in robots.txt or on the WAF",
-      "d": "ChatGPT-User, Perplexity-User, Claude-User.",
+      "d": "ChatGPT-User, Perplexity-User, Claude-User. OpenAI and Perplexity say their user-request bots may ignore robots.txt, Anthropic says Claude-User follows it.",
       "x": {
         "what": "Some bots fetch a page only when a person asks an AI assistant about it, for example when a user pastes a product link into ChatGPT. These are ChatGPT-User, Perplexity-User and Claude-User. They must not be blocked in robots.txt or in the WAF, the web application firewall that filters traffic before it reaches the site.",
         "why": "When a customer asks an AI about a specific product page and the bot is blocked, the AI cannot read price or stock and may answer from old data or point to another store. According to their providers, ChatGPT-User and Perplexity-User do not follow robots.txt, so the firewall is where they usually get blocked.",
@@ -311,7 +325,7 @@
       "x": {
         "what": "Training bots collect pages to train AI models: GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot and Meta-ExternalAgent. The store writes down whether it allows or blocks each one, with the date and the reason. Blocking them does not remove the store from search results.",
         "why": "Being in training data usually helps a store, because the model then knows the brand and its range. It is still a business decision about content use, so it needs a clear owner and a written reason instead of an unexplained setting.",
-        "how": "For each of the six bots, decide allow or block and write the reason and date in the bot policy (item 1.2). Make robots.txt and Cloudflare match the decision. Done when the decision is written and both robots.txt and Cloudflare show the same result."
+        "how": "For each of the six bots, decide allow or block and write the reason and date in the bot policy (item 1.2). Make robots.txt, the Content-Signal line (item 3.10) and Cloudflare match the decision. Done when the decision is written and robots.txt and Cloudflare show the same result."
       }
     },
     {
@@ -349,10 +363,10 @@
       "w": "O",
       "a": "partly",
       "t": "Sitemaps listed in robots.txt, with a real lastmod",
-      "d": "Separate for products, categories, guides and stores.",
+      "d": "Separate for products, categories, guides and stores. lastmod is the date the content changed, not the build date. Google and Bing ignore changefreq and priority.",
       "x": {
         "what": "A sitemap is a file that lists the pages a site wants bots to find. The store keeps separate sitemaps for products, categories, guides and store locations, and lists them in robots.txt. Each entry has a real lastmod, the date the page last changed.",
-        "why": "Listing sitemaps in robots.txt helps every bot find them, not only Google. A real lastmod tells bots which pages changed, so they read new prices and stock sooner and AI answers stay current.",
+        "why": "Listing sitemaps in robots.txt helps every bot find them, not only Google. AI crawlers read sitemaps often: on one small site ClaudeBot fetched the sitemap 122 times in 18 days. Google uses lastmod only when it is consistently accurate, so a lastmod that changes on every build is ignored. Bing calls sitemaps a foundational signal for Copilot. A real lastmod lets bots read new prices and stock sooner.",
         "how": "Check that robots.txt has a \"Sitemap:\" line pointing to the sitemap index. Open the sitemaps and check they are split by page type and that lastmod dates change when a product changes. Done when the sitemap line is in robots.txt and lastmod reflects real updates."
       }
     },
@@ -397,11 +411,25 @@
       "w": "B",
       "a": "yes",
       "t": "llms.txt: keep, do not expand",
-      "d": "Plain text without HTML tags, working links. Google ignores the file; 97% of llms.txt files got no request in May 2026 (Ahrefs).",
+      "d": "Plain text without HTML tags, working links. Google ignores the file and no verified AI search crawler was seen fetching it; coding agents such as Codex do read it. 97% of llms.txt files got no request in May 2026 (Ahrefs).",
       "x": {
-        "what": "llms.txt is a text file some sites publish to describe their content for AI models. Google ignores it, and an Ahrefs analysis found that 97% of llms.txt files got no request in May 2026. A store that already has the file keeps it simple and does not spend more time on it.",
+        "what": "llms.txt is a text file some sites publish to describe their content for AI models. Google says it does not use it, and an Ahrefs analysis found that 97% of llms.txt files got no request in May 2026. Bot logs from October 2026 showed no verified AI search crawler fetching it. Coding agents do read it: one study saw Codex open llms.txt in about a third of its sessions. A store that already has the file keeps it simple and does not spend more time on it.",
         "why": "The file has little measured effect on AI answers today, so effort is better spent on schema, feeds and content. A broken file with HTML tags or dead links still looks careless if a bot does read it.",
-        "how": "If the store has an llms.txt, open it and check it is plain text without HTML tags. Click the links and check they work. Do not build new versions or extra Markdown pages. Done when the file is clean and the team has agreed not to expand it."
+        "how": "If the store has an llms.txt, open it and check it is plain text without HTML tags. Click the links and check they work. Do not build new versions of the file. For Markdown copies of pages see item 5.12. Done when the file is clean and the team has agreed not to expand it."
+      }
+    },
+    {
+      "id": "3.10",
+      "p": "P2",
+      "e": "S",
+      "w": "O",
+      "a": null,
+      "t": "Content-Signal line in robots.txt matches the training decision",
+      "d": "Cloudflare's managed robots.txt adds ai-train=no on its own. Check it against item 3.3. No AI company has said it reads the line yet.",
+      "x": {
+        "what": "Content-Signal is a line in robots.txt proposed by Cloudflare in September 2025. It gives three answers: search (may the page appear in search results), ai-input (may an AI use the page to build an answer) and ai-train (may the page train a model). If the store uses Cloudflare's managed robots.txt, Cloudflare adds this line itself, with ai-train=no.",
+        "why": "A line the store did not write can say the opposite of its decision on training bots (item 3.3). No AI company's crawler documentation mentions the line yet, and only 2.4% of top domains had it in Cloudflare's scan, so its effect is unknown. The point is that robots.txt says what the business decided.",
+        "how": "Open the store's robots.txt and look for a Content-Signal line. Ask the Cloudflare administrator whether managed robots.txt is on. Make the line match item 3.3, or turn managed robots.txt off and write the file yourself. Done when the line, if present, matches the written decision."
       }
     },
     {
@@ -526,7 +554,7 @@
       "d": "Not only after JavaScript or through a tag manager. Most AI crawlers do not run JS. Test with curl or View source.",
       "x": {
         "what": "When a bot asks for a product page, the server sends back a first version of the page, the raw HTML. Some content is only added later by JavaScript running in a browser or by a tag manager. This item asks that price, stock, specs, description and the schema block (hidden labels in the page code that tell machines the price, brand and so on) are already in that first version.",
-        "why": "Most AI crawlers do not run JavaScript. They read only the raw HTML, so anything added later is invisible to them and cannot appear in an answer.",
+        "why": "Most AI crawlers do not run JavaScript. A Vercel measurement found that the OpenAI, Anthropic and Perplexity crawlers do not run it, while Googlebot and Applebot do, and Anthropic's web fetch tool does not support pages built by JavaScript. A page can look fine in Google and still be nearly empty to most AI crawlers, so anything added later cannot appear in an answer.",
         "how": "Open a product page, right-click and choose View page source (the browser's developer tools show the page after JavaScript, so they do not count). Search for the price, the stock status and a spec value. A developer can also fetch the page with curl using an AI bot name, for example OAI-SearchBot. Check one page of each type. Done when all five elements are in the source."
       }
     },
@@ -607,10 +635,10 @@
       "w": "O",
       "a": "?",
       "t": "IndexNow for faster price and stock updates in Bing and Copilot",
-      "d": "",
+      "d": "One ping reaches Bing, Yandex, Seznam, Naver, Amazonbot and the Internet Archive. Not Google, and no proof it reaches ChatGPT. Send only the URLs that changed.",
       "x": {
         "what": "IndexNow is a free protocol that lets a store tell search engines right away that a page has changed. Bing supports it, and Bing's index feeds Microsoft Copilot. The store sends the address of a page whenever its price or stock changes.",
-        "why": "Without a signal, Bing finds changes only on its next visit, which can take days. With IndexNow, Copilot is more likely to show the current price and stock.",
+        "why": "Without a signal, Bing finds changes only on its next visit, which can take days. Bing says timely pings reduce outdated pages in Copilot answers. One ping is shared with every engine in the IndexNow registry, including Amazonbot. Google is not part of it, and no OpenAI document says IndexNow reaches ChatGPT search.",
         "how": "Ask the developer to connect IndexNow to price and stock updates, or use a plugin or CDN setting if the platform offers one. In Bing Webmaster Tools, open the IndexNow section and check that submitted addresses appear. Done when changed pages show up there within the same day."
       }
     },
@@ -654,6 +682,48 @@
         "what": "hreflang is a tag that tells search engines which page is the version of the same content in another language or for another country. It is needed only when a store has more than one language version of its pages.",
         "why": "When language versions exist, hreflang helps search engines and AI tools send each user to the right language and avoids treating the versions as duplicates. A store with one language does not need it.",
         "how": "Decide first whether the store has language or country versions. If not, mark this item as not applicable. If yes, ask the developer to add hreflang tags that point both ways between versions, and check them in View page source on a few pages. Done when each version lists all other versions and itself."
+      }
+    },
+    {
+      "id": "5.11",
+      "p": "P2",
+      "e": "S",
+      "w": "P",
+      "a": null,
+      "t": "Key product content inside <main>, not only in hidden tabs, footer or sidebar",
+      "d": "Text extractors used by AI tools read JSON-LD first and drop <footer>, <aside> and hidden elements. One <main>, real headings.",
+      "x": {
+        "what": "Many AI tools do not read the whole page. They pass it through a text extractor, for example Mozilla Readability or trafilatura, which keeps the main article and throws away the rest. These extractors read JSON-LD and Open Graph tags first, and drop the footer, the sidebar (<aside>) and elements hidden on load. On a product page, specs or delivery terms inside a closed tab or in the footer can disappear.",
+        "why": "If the specs, delivery time or returns sit only in hidden or side parts of the page, the AI gets a product page without them and answers from other sources. One <main> element with real headings tells the extractor what the page is about.",
+        "how": "Open a product page source and check that it has one <main> element with the description, specs and offer inside it. Check that tab content is in the HTML and not hidden with display:none or loaded on click. Ask a developer to run the page through Readability or a reader tool such as Jina Reader and compare the result with the page. Done when price, specs and delivery terms survive the extraction."
+      }
+    },
+    {
+      "id": "5.12",
+      "p": "P3",
+      "e": "M",
+      "w": "P",
+      "a": null,
+      "t": "Markdown copy of guides and key pages, linked with rel=\"alternate\"",
+      "d": "<link rel=\"alternate\" type=\"text/markdown\"> in the head, copy marked noindex, same content as the page. One site saw OAI-SearchBot, GPTBot, ClaudeBot, Applebot and Amazonbot fetch the copies from day one.",
+      "x": {
+        "what": "A Markdown copy is a plain-text version of a page at the same address with .md added, served as text/markdown. Each page links to its copy in the head with <link rel=\"alternate\" type=\"text/markdown\" href=\"...\">. The copy is generated from the same data as the page and marked noindex, so it does not appear in search results. Optionally the server returns the copy when a client asks for text/markdown in the Accept header, as Claude Code and VS Code do. Cloudflare's Markdown for Agents, a switch on Pro plans and above, converts pages at the edge without own code.",
+        "why": "On one personal site, seven verified crawlers (Amazonbot, OAI-SearchBot, GPTBot, Applebot, ClaudeBot and others) fetched the copies from the day after launch, found through the link in the head. Googlebot and Bingbot fetched none, and Google says AI Overviews need no Markdown files. The evidence comes from small sites, a fetch does not prove the content was used, and the store's product pages may behave differently. That is why this item is optional and comes after server HTML (item 5.1).",
+        "how": "Start with buying guides and the top categories, not the whole catalogue. Ask the developer to generate the .md copy from the same source as the page, add the alternate link in the head and send the copy with noindex in the X-Robots-Tag header. The copy must say the same as the page for every bot. Check the server or Cloudflare logs after a month for which verified bots fetched the copies. Done when the copies are live, match the pages, and the log check is written down."
+      }
+    },
+    {
+      "id": "5.13",
+      "p": "P3",
+      "e": "S",
+      "w": "O",
+      "a": null,
+      "t": "RSS or Atom feed of guides and articles with the full text",
+      "d": "Google and Bing accept a feed as a sitemap. AI crawlers fetch feeds, but none says it reads them by design.",
+      "x": {
+        "what": "An RSS or Atom feed is a file that lists the newest articles. A full-text feed contains the whole article, not only the first lines. Google and Bing accept a feed as a sitemap for new pages.",
+        "why": "A feed tells search engines about new guides quickly, which is reason enough to keep one. On one small site, ClaudeBot, GPTBot, Amazonbot, Applebot and OAI-SearchBot each fetched the feeds a few times in 18 days, but no AI company says its crawler reads feeds on purpose.",
+        "how": "Check whether the blog or guide section has a feed and whether it carries the full text. If it has none, ask the developer to add one and submit it in Search Console and Bing Webmaster Tools as a sitemap. Done when the feed is live, complete and submitted."
       }
     },
     {
@@ -1643,11 +1713,11 @@
       "w": "P",
       "a": null,
       "t": "Store MCP server (2027)",
-      "d": "",
+      "d": "With an AI Catalog at /.well-known/ai-catalog.json and an MCP Server Card. No mainstream AI client finds a server on its own yet, so the store gives out the address.",
       "x": {
         "what": "MCP (Model Context Protocol) is an open standard that lets AI assistants connect to a company's data and tools. A store MCP server would let an assistant search your catalogue, check prices and stock, or find a store near the customer. The source plans this for 2027.",
         "why": "MCP works across many AI assistants, so one connection can serve several of them. It gives assistants direct access to your current data, without guessing from web pages.",
-        "how": "Plan it after the product data API (11.5) is in place, since the MCP server can use that API. Start by deciding which actions to offer, such as product search and stock check. Done for now when it is on the roadmap with a planned date and depends on 11.5."
+        "how": "Plan it after the product data API (11.5) is in place, since the MCP server can use that API. Start by deciding which tools to offer, such as product search and stock check. When it is built, publish an AI Catalog at /.well-known/ai-catalog.json with an MCP Server Card (name, version, address; the card became final on 6 October 2026), and give the address to customers and partners yourself: in late 2026 Claude, VS Code and Cursor took the address from the user, not from the catalog. Do not log search queries, since they can carry personal data. Done for now when it is on the roadmap with a planned date and depends on 11.5."
       }
     },
     {
@@ -1793,7 +1863,7 @@
   ],
   "donts": [
     "Do not treat llms.txt as the key to AI.",
-    "Do not make separate Markdown versions of pages that block Googlebot and Bingbot (cloaking).",
+    "Do not serve a Markdown copy that says something different from the page, or show it to some bots and hide it from Googlebot and Bingbot (cloaking).",
     "Do not look for a special schema for AI and do not add HowTo.",
     "Do not aim at keyword density.",
     "Do not write long descriptions by hand for the whole catalogue.",
